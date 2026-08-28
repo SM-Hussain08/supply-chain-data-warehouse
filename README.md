@@ -19,7 +19,7 @@
 | Service                 | URL                   | Purpose                                   |
 | ----------------------- | --------------------- | ----------------------------------------- |
 | **Apache Airflow**      | http://localhost:8080 | Workflow orchestration and DAG management |
-| **Streamlit Dashboard** | http://localhost:8088 | Interactive supply-chain analytics        |
+| **Streamlit Dashboard** | http://localhost:8501 | Interactive supply-chain analytics        |
 
 > **Note:** These URLs are available when the corresponding local services are running.
 
@@ -285,7 +285,7 @@ Once the Docker environment is running, the DAGs can be managed from the Airflow
 
 The Streamlit application provides four analytical views.
 
-**Open Dashboard:** http://localhost:8088
+**Open Dashboard:** http://localhost:8501
 
 ## 1. Executive Overview
 
@@ -400,11 +400,11 @@ supply-chain-data-warehouse-portfolio-ready/
 ├── tests/
 │   └── test_quality.py                # Automated data quality tests
 │
-├── clean-docker-app.sh                # Full Docker environment reset
-├── clean_data.sh                      # Remove generated data
 ├── run_pipeline.sh                    # Local end-to-end pipeline
+├── clean_data.sh                      # Remove generated data
 ├── start-docker-app.sh                # Start Docker + Airflow + dashboard
 ├── stop-docker-app.sh                 # Stop Docker environment
+├── clean-docker-app.sh                # Full Docker environment reset
 │
 ├── docker-compose.yml                 # Container orchestration
 │
@@ -436,7 +436,7 @@ supply-chain-data-warehouse-portfolio-ready/
 | `scripts/staging/` | Staging-layer data preparation                              |
 | `tests/`           | Automated tests for pipeline and data quality               |
 
-## 🔄 Data Flow
+## Data Flow
 
 The directory structure reflects the project's end-to-end data engineering workflow:
 
@@ -497,17 +497,30 @@ venv/
 
 These are **runtime or local-development artifacts**, not core application source code. They should be excluded from version control through `.gitignore`.
 
-The `data/` directory contains both the project's source dataset and generated pipeline outputs. Generated layers such as:
+## 📦 Data Directory
+
+Only the original source dataset is included in the repository:
 
 ```text
-data/clean/
-data/staging/
-data/dwh/
-data/dwh_mart/
-data/quality/
+data/
+└── raw/
+    └── supply_chain_data_dirty.xlsx
 ```
 
-are recreated by the pipeline and can be reset using:
+The remaining data layers are generated automatically when the pipeline is executed and are intentionally excluded from Git:
+
+```text
+data/
+├── clean/
+├── staging/
+├── dwh/
+├── dwh_mart/
+└── quality/
+```
+
+These directories contain processed datasets, warehouse tables, analytics marts, and data quality reports produced from the raw Excel source.
+
+They are recreated by the pipeline and can be reset using:
 
 ```bash
 ./clean_data.sh
@@ -548,7 +561,7 @@ For the Docker-based workflow, Linux/WSL is recommended for the shell scripts an
 ## 1. Clone the Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/SM-Hussain08/supply-chain-data-warehouse.git
 cd supply-chain-data-warehouse
 ```
 
