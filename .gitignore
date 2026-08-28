@@ -1,0 +1,60 @@
+# -----------------------------
+# Python
+# -----------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# -----------------------------
+# Environment / secrets
+# -----------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# -----------------------------
+# Runtime logs
+# -----------------------------
+logs/
+airflow/logs/
+*.log
+
+# -----------------------------
+# Generated pipeline artifacts
+# Keep only the raw source workbook in Git.
+# -----------------------------
+data/clean/
+data/staging/
+data/staging_base/
+data/staging_incremental/
+data/dwh/
+data/dwh_mart/
+data/quality/
+
+# Runtime dashboard / application state
+.streamlit/secrets.toml
+
+# -----------------------------
+# OS / IDE
+# -----------------------------
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Windows alternate data streams
+*:Zone.Identifier
